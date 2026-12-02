@@ -11,8 +11,9 @@ Workspace de la partie manipulation du robot médical T.A.R.S.-Med
 | `objets/` | Objets médicaux du plateau en primitives MuJoCo (`objets_medicaux.py`) et vérification sans robot (`voir_objets.py`). `genere/` : copie des XML générés. |
 | `debug/` | Images de contrôle. |
 
-Objets modélisés : seringue (case 1), compresse (case 2), rouleau de sparadrap
-(case 8), ciseaux (case 9). Les autres cases gardent les cylindres de test.
+Objets modélisés : seringue (case 1), compresse (case 2), boîte 3M Micropore
+(case 5, à la place du pansement thoracique), rouleau de sparadrap (case 8),
+ciseaux (case 9). Les autres cases gardent les cylindres de test.
 
 ## Mise en place (Ubuntu 22.04, WSL2)
 

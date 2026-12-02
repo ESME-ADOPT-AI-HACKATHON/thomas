@@ -25,10 +25,16 @@
     <geom name="pansement_compressif_g" type="cylinder" size="0.0300 0.0450" mass="0.1018" rgba="0.85 0.55 0.25 1"
           condim="4" friction="1.0 0.02 0.001"/>
   </body>
-  <body name="pansement_thoracique" pos="0.1970 -0.0745 0.7500">
+  <body name="pansement_thoracique" pos="0.1970 -0.0745 0.7220" quat="1.000000 0.000000 0.000000 0.000000">
     <freejoint name="pansement_thoracique_free"/>
-    <geom name="pansement_thoracique_g" type="cylinder" size="0.0285 0.0450" mass="0.0919" rgba="0.85 0.55 0.25 1"
-          condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="pansement_thoracique_croix_x" type="box" pos="0.0000 0.0000 0.0000" size="0.0290 0.0375 0.0170" density="183.7" rgba="0.96 0.96 0.97 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="pansement_thoracique_croix_y" type="box" pos="0.0000 0.0000 0.0000" size="0.0230 0.0435 0.0170" density="183.7" rgba="0.96 0.96 0.97 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="pansement_thoracique_coin_0" type="cylinder" fromto="0.0230 0.0375 -0.0170 0.0230 0.0375 0.0170" size="0.0060" density="183.7" rgba="0.96 0.96 0.97 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="pansement_thoracique_coin_1" type="cylinder" fromto="0.0230 -0.0375 -0.0170 0.0230 -0.0375 0.0170" size="0.0060" density="183.7" rgba="0.96 0.96 0.97 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="pansement_thoracique_coin_2" type="cylinder" fromto="-0.0230 0.0375 -0.0170 -0.0230 0.0375 0.0170" size="0.0060" density="183.7" rgba="0.96 0.96 0.97 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="pansement_thoracique_coin_3" type="cylinder" fromto="-0.0230 -0.0375 -0.0170 -0.0230 -0.0375 0.0170" size="0.0060" density="183.7" rgba="0.96 0.96 0.97 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="pansement_thoracique_etiquette" type="box" pos="0.0000 0.0000 0.0172" size="0.0230 0.0375 0.0003" contype="0" conaffinity="0" density="0" rgba="0.35 0.62 0.85 1"/>
+    <site name="pansement_thoracique_prise" pos="0.0000 0.0000 0.0100" size="0.006" rgba="1 0 1 1" group="0"/>
   </body>
   <body name="aiguille_decomp" pos="0.1970 0.0175 0.7500">
     <freejoint name="aiguille_decomp_free"/>

@@ -209,7 +209,39 @@ CISEAUX = dict(
     placement="auto",            # orientation cherchée pour tenir dans la case
 )
 
-OBJETS_MED = {"seringue": SERINGUE, "gaz": COMPRESSE, "rouleau": ROULEAU, "ciseaux": CISEAUX}
+# ---------------------------------------------------------------------------
+# Boîte de sparadrap 3M Micropore, case 5 : remplace le pansement thoracique
+# (trop plat pour être saisi). Le corps garde le nom de la case,
+# "pansement_thoracique", pour rester aligné avec cases.json et la keyframe.
+# D'après la photo cotée (2 déc.) : 87 x 58 mm vue de dessus, 34 mm d'épaisseur,
+# posée à plat comme sur la photo. Coins arrondis (rayon ~6 mm sur la photo) :
+# 2 boîtes en croix + 4 cylindres verticaux aux coins = rectangle à coins ronds.
+# 87 mm selon y (largeur de la case, 105 mm), 58 mm selon x (profondeur, 100 mm).
+# ---------------------------------------------------------------------------
+BX, BY, BH, BR = 0.058, 0.087, 0.034, 0.006      # profondeur x, largeur y, hauteur, rayon coins
+_cx, _cy = BX / 2 - BR, BY / 2 - BR
+BLANC, BLEU = "0.96 0.96 0.97 1", "0.35 0.62 0.85 1"
+BOITE_MICROPORE = dict(
+    masse=0.055,                 # kg, boîtier plastique + 1 rouleau 2,5 cm x 9,14 m
+    z_axe=BH / 2,
+    pieces=[
+        dict(nom="croix_x", rgba=BLANC, type="box", pos=(0, 0, 0), size=(BX / 2, _cy, BH / 2)),
+        dict(nom="croix_y", rgba=BLANC, type="box", pos=(0, 0, 0), size=(_cx, BY / 2, BH / 2)),
+    ] + [dict(nom="coin_%d" % k, rgba=BLANC, type="cylinder", r=BR,
+              fromto=(sx * _cx, sy * _cy, -BH / 2, sx * _cx, sy * _cy, BH / 2))
+         for k, (sx, sy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1)))]
+    + [  # étiquette bleue sur le dessus (décor, sans contact ni masse)
+        dict(nom="etiquette", rgba=BLEU, type="box", visuel=True,
+             pos=(0, 0, BH / 2 + 0.0002), size=(BX / 2 - 0.006, BY / 2 - 0.006, 0.0003))],
+    # prise par le dessus en travers des 58 mm (<= ouverture_max 65 mm de la case 5),
+    # assez haut pour que les mors restent au-dessus des cloisons (20 mm) :
+    # la boîte en dépasse de 14 mm -> serrer vers 27 mm du fond
+    prise=dict(pos=(0, 0, 0.010), largeur=BX, axe_fermeture="x",
+               note="serrer les faces de 58 mm, au-dessus des cloisons"),
+)
+
+OBJETS_MED = {"seringue": SERINGUE, "gaz": COMPRESSE, "pansement_thoracique": BOITE_MICROPORE,
+              "rouleau": ROULEAU, "ciseaux": CISEAUX}
 
 
 # ---------------------------------------------------------------------------

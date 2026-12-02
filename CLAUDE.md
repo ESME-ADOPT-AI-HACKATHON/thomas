@@ -59,7 +59,11 @@ La vision et la reconnaissance vocale sont faites par d'autres équipes.
   lame unique en 3 boîtes effilées (épaisseur 3 mm, acier), prise prévue sur le corps
   plastique près du pivot. Plus grands que la case (95 x 140) : posés EN BIAIS, angle
   cherché par placer_dans_case() -> 122,25°, retournés, jeu 0,6 mm seulement.
-- Cases 3 à 7 = objets plats, gardés en cylindres de test pour l'instant.
+  case 5 : le pansement thoracique (trop plat à saisir) est REMPLACÉ par une boîte
+  3M Micropore 87 x 58 x 34 mm, 55 g, à plat, coins arrondis r 6 mm (2 boîtes + 4
+  cylindres) ; corps toujours nommé "pansement_thoracique" (cases.json, keyframe).
+  Prise : serrer les 58 mm (<= ouverture_max 65), au-dessus des cloisons (dépasse de 14 mm).
+- Cases 3, 4, 6, 7 = objets plats, gardés en cylindres de test pour l'instant.
 - Réutiliser au maximum les ressources Unitree existantes plutôt que tout refaire.
 
 ## Façon de travailler
