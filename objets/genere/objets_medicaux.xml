@@ -1,0 +1,98 @@
+<mujoco model="objets_medicaux">
+<!-- GÉNÉRÉ par objets_medicaux.py -->
+  <body name="seringue" pos="0.1545 -0.1660 0.7160" quat="1.000000 0.000000 0.000000 0.000000">
+    <freejoint name="seringue_free"/>
+    <geom name="seringue_poussoir" type="cylinder" fromto="-0.0740 0.0000 0.0000 -0.0580 0.0000 0.0000" size="0.0100" density="332.1" rgba="0.55 0.75 0.95 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="seringue_collerette" type="box" pos="-0.0570 0.0000 0.0000" size="0.0010 0.0180 0.0110" density="332.1" rgba="0.92 0.94 0.96 0.85" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="seringue_corps" type="cylinder" fromto="-0.0560 0.0000 0.0000 0.0380 0.0000 0.0000" size="0.0110" density="332.1" rgba="0.92 0.94 0.96 0.85" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="seringue_embout" type="cylinder" fromto="0.0380 0.0000 0.0000 0.0740 0.0000 0.0000" size="0.0050" density="332.1" rgba="0.95 0.95 0.95 1" condim="4" friction="1.0 0.02 0.001"/>
+    <site name="seringue_prise" pos="-0.0090 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
+  </body>
+  <body name="gaz" pos="0.0970 -0.0865 0.7200" quat="1.000000 0.000000 0.000000 0.000000">
+    <freejoint name="gaz_free"/>
+    <geom name="gaz_rouleau" type="cylinder" fromto="0.0000 -0.0350 0.0000 0.0000 0.0350 0.0000" size="0.0150" density="202.1" rgba="0.97 0.97 0.93 1" condim="6" friction="1.0 0.02 0.02"/>
+    <geom name="gaz_trait_1" type="cylinder" fromto="0.0000 -0.0280 0.0000 0.0000 -0.0260 0.0000" size="0.0152" contype="0" conaffinity="0" density="0" rgba="0.15 0.35 0.85 1"/>
+    <geom name="gaz_trait_2" type="cylinder" fromto="0.0000 0.0260 0.0000 0.0000 0.0280 0.0000" size="0.0152" contype="0" conaffinity="0" density="0" rgba="0.15 0.35 0.85 1"/>
+    <site name="gaz_prise" pos="0.0000 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
+  </body>
+  <body name="gants" pos="0.0970 0.0055 0.7435">
+    <freejoint name="gants_free"/>
+    <geom name="gants_g" type="cylinder" size="0.0175 0.0385" mass="0.0296" rgba="0.85 0.55 0.25 1"
+          condim="4" friction="1.0 0.02 0.001"/>
+  </body>
+  <body name="pansement_compressif" pos="0.1435 0.1260 0.7500">
+    <freejoint name="pansement_compressif_free"/>
+    <geom name="pansement_compressif_g" type="cylinder" size="0.0300 0.0450" mass="0.1018" rgba="0.85 0.55 0.25 1"
+          condim="4" friction="1.0 0.02 0.001"/>
+  </body>
+  <body name="pansement_thoracique" pos="0.1970 -0.0745 0.7500">
+    <freejoint name="pansement_thoracique_free"/>
+    <geom name="pansement_thoracique_g" type="cylinder" size="0.0285 0.0450" mass="0.0919" rgba="0.85 0.55 0.25 1"
+          condim="4" friction="1.0 0.02 0.001"/>
+  </body>
+  <body name="aiguille_decomp" pos="0.1970 0.0175 0.7500">
+    <freejoint name="aiguille_decomp_free"/>
+    <geom name="aiguille_decomp_g" type="cylinder" size="0.0215 0.0450" mass="0.0523" rgba="0.85 0.55 0.25 1"
+          condim="4" friction="1.0 0.02 0.001"/>
+  </body>
+  <body name="pince_stylo" pos="0.2935 -0.1085 0.7500">
+    <freejoint name="pince_stylo_free"/>
+    <geom name="pince_stylo_g" type="cylinder" size="0.0285 0.0450" mass="0.0919" rgba="0.85 0.55 0.25 1"
+          condim="4" friction="1.0 0.02 0.001"/>
+  </body>
+  <body name="rouleau" pos="0.2935 0.0165 0.7175" quat="1.000000 0.000000 0.000000 0.000000">
+    <freejoint name="rouleau_free"/>
+    <geom name="rouleau_anneau_00" type="box" pos="0.0150 0.0000 0.0000" size="0.0025 0.0023 0.0125" quat="1.000000 0.000000 0.000000 0.000000" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_01" type="box" pos="0.0145 0.0039 0.0000" size="0.0025 0.0023 0.0125" quat="0.991445 0.000000 0.000000 0.130526" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_02" type="box" pos="0.0130 0.0075 0.0000" size="0.0025 0.0023 0.0125" quat="0.965926 0.000000 0.000000 0.258819" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_03" type="box" pos="0.0106 0.0106 0.0000" size="0.0025 0.0023 0.0125" quat="0.923880 0.000000 0.000000 0.382683" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_04" type="box" pos="0.0075 0.0130 0.0000" size="0.0025 0.0023 0.0125" quat="0.866025 0.000000 0.000000 0.500000" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_05" type="box" pos="0.0039 0.0145 0.0000" size="0.0025 0.0023 0.0125" quat="0.793353 0.000000 0.000000 0.608761" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_06" type="box" pos="0.0000 0.0150 0.0000" size="0.0025 0.0023 0.0125" quat="0.707107 0.000000 0.000000 0.707107" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_07" type="box" pos="-0.0039 0.0145 0.0000" size="0.0025 0.0023 0.0125" quat="0.608761 0.000000 0.000000 0.793353" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_08" type="box" pos="-0.0075 0.0130 0.0000" size="0.0025 0.0023 0.0125" quat="0.500000 0.000000 0.000000 0.866025" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_09" type="box" pos="-0.0106 0.0106 0.0000" size="0.0025 0.0023 0.0125" quat="0.382683 0.000000 0.000000 0.923880" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_10" type="box" pos="-0.0130 0.0075 0.0000" size="0.0025 0.0023 0.0125" quat="0.258819 0.000000 0.000000 0.965926" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_11" type="box" pos="-0.0145 0.0039 0.0000" size="0.0025 0.0023 0.0125" quat="0.130526 0.000000 0.000000 0.991445" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_12" type="box" pos="-0.0150 0.0000 0.0000" size="0.0025 0.0023 0.0125" quat="0.000000 0.000000 0.000000 1.000000" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_13" type="box" pos="-0.0145 -0.0039 -0.0000" size="0.0025 0.0023 0.0125" quat="0.130526 0.000000 0.000000 -0.991445" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_14" type="box" pos="-0.0130 -0.0075 -0.0000" size="0.0025 0.0023 0.0125" quat="0.258819 0.000000 0.000000 -0.965926" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_15" type="box" pos="-0.0106 -0.0106 -0.0000" size="0.0025 0.0023 0.0125" quat="0.382683 0.000000 0.000000 -0.923880" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_16" type="box" pos="-0.0075 -0.0130 -0.0000" size="0.0025 0.0023 0.0125" quat="0.500000 0.000000 0.000000 -0.866025" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_17" type="box" pos="-0.0039 -0.0145 -0.0000" size="0.0025 0.0023 0.0125" quat="0.608761 0.000000 0.000000 -0.793353" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_18" type="box" pos="-0.0000 -0.0150 -0.0000" size="0.0025 0.0023 0.0125" quat="0.707107 0.000000 0.000000 -0.707107" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_19" type="box" pos="0.0039 -0.0145 0.0000" size="0.0025 0.0023 0.0125" quat="0.793353 -0.000000 0.000000 -0.608761" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_20" type="box" pos="0.0075 -0.0130 0.0000" size="0.0025 0.0023 0.0125" quat="0.866025 -0.000000 0.000000 -0.500000" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_21" type="box" pos="0.0106 -0.0106 0.0000" size="0.0025 0.0023 0.0125" quat="0.923880 -0.000000 0.000000 -0.382683" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_22" type="box" pos="0.0130 -0.0075 0.0000" size="0.0025 0.0023 0.0125" quat="0.965926 -0.000000 0.000000 -0.258819" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <geom name="rouleau_anneau_23" type="box" pos="0.0145 -0.0039 0.0000" size="0.0025 0.0023 0.0125" quat="0.991445 -0.000000 0.000000 -0.130526" density="868.1" rgba="0.96 0.94 0.88 1" condim="6" friction="1.0 0.02 0.01"/>
+    <site name="rouleau_prise" pos="0.0000 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
+  </body>
+  <body name="ciseaux" pos="0.2730 0.1366 0.7100" quat="0.000000 0.482900 0.875675 0.000000">
+    <freejoint name="ciseaux_free"/>
+    <geom name="ciseaux_anneau_haut_0" type="capsule" fromto="-0.0800 0.0060 0.0000 -0.0710 0.0160 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_haut_1" type="capsule" fromto="-0.0710 0.0160 0.0000 -0.0460 0.0160 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_haut_2" type="capsule" fromto="-0.0460 0.0160 0.0000 -0.0310 0.0080 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_haut_3" type="capsule" fromto="-0.0310 0.0080 0.0000 -0.0370 -0.0030 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_haut_4" type="capsule" fromto="-0.0370 -0.0030 0.0000 -0.0750 -0.0030 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_haut_5" type="capsule" fromto="-0.0750 -0.0030 0.0000 -0.0800 0.0060 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_bras_haut" type="capsule" fromto="-0.0310 0.0050 0.0000 -0.0060 0.0030 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_0" type="capsule" fromto="-0.0340 -0.0270 0.0000 -0.0376 -0.0199 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_1" type="capsule" fromto="-0.0376 -0.0199 0.0000 -0.0471 -0.0156 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_2" type="capsule" fromto="-0.0471 -0.0156 0.0000 -0.0589 -0.0156 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_3" type="capsule" fromto="-0.0589 -0.0156 0.0000 -0.0684 -0.0199 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_4" type="capsule" fromto="-0.0684 -0.0199 0.0000 -0.0720 -0.0270 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_5" type="capsule" fromto="-0.0720 -0.0270 0.0000 -0.0684 -0.0341 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_6" type="capsule" fromto="-0.0684 -0.0341 0.0000 -0.0589 -0.0384 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_7" type="capsule" fromto="-0.0589 -0.0384 0.0000 -0.0471 -0.0384 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_8" type="capsule" fromto="-0.0471 -0.0384 0.0000 -0.0376 -0.0341 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_anneau_bas_9" type="capsule" fromto="-0.0376 -0.0341 0.0000 -0.0340 -0.0270 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_bras_bas" type="capsule" fromto="-0.0360 -0.0190 0.0000 -0.0060 -0.0030 0.0000" size="0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_corps" type="box" pos="-0.0080 0.0000 0.0000" size="0.0060 0.0060 0.0050" density="974.3" rgba="0.10 0.72 0.62 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_lame_1" type="box" pos="0.0090 0.0000 0.0000" size="0.0130 0.0060 0.0015" density="7800.0" rgba="0.45 0.50 0.58 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_lame_2" type="box" pos="0.0330 0.0000 0.0000" size="0.0110 0.0040 0.0015" density="7800.0" rgba="0.45 0.50 0.58 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_lame_3" type="box" pos="0.0555 0.0000 0.0000" size="0.0115 0.0020 0.0015" density="7800.0" rgba="0.45 0.50 0.58 1" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="ciseaux_vis" type="cylinder" fromto="0.0000 0.0000 -0.0020 0.0000 0.0000 0.0020" size="0.0040" contype="0" conaffinity="0" density="0" rgba="0.5 0.5 0.55 1"/>
+    <site name="ciseaux_prise" pos="-0.0080 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
+  </body>
+</mujoco>

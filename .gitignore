@@ -1,0 +1,9 @@
+# colcon
+build/
+install/
+log/
+# dépôts tiers et dépôts équipe (chacun a son propre git)
+src/
+# python
+__pycache__/
+*.pyc

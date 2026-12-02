@@ -1,0 +1,71 @@
+# Projet T.A.R.S.-Med — hackathon (3 jours)
+
+## Contexte
+Robot médical assistant : sur commande vocale, le robot prend un objet médical
+posé sur un plateau fixé à lui et le tend au chirurgien.
+Mon périmètre : UNIQUEMENT la manipulation (saisie + remise).
+La vision et la reconnaissance vocale sont faites par d'autres équipes.
+
+## Robot réel
+- Unitree G1-D : buste G1 (2 bras 7 DDL) sur base roulante. Il NE MARCHE PAS.
+- Effecteurs : 2 pinces Unitree Dex1-1 (2 doigts parallèles, 1 seul DDL,
+  course 90 mm, mors 80 mm, force réglable 5–120 N).
+
+## Stack
+- WSL2, Ubuntu 22.04, ROS 2 Humble (sourcé dans ~/.bashrc, ROS_DOMAIN_ID=17), Python 3.10
+- MuJoCo 3.2.6 avec numpy<2.0 (ne pas changer ces versions)
+- Workspace : ~/tars_med_ws ; dépôt équipe dans src/tars_med
+  (projet_interfaces = messages/actions, tars_med_sim = nœuds MuJoCo)
+- Interfaces ROS 2 : /joint_states, /perception/object_pose,
+  action /manipulation/execute_grasp (projet_interfaces/action/ExecuteGrasp)
+- Dépôts Unitree de référence dans src/ (ignorés par colcon via COLCON_IGNORE) :
+  unitree_mujoco (figé au commit 1eb6642e), unitree_ros, xr_teleoperate
+
+## Choix techniques
+- Simulation : torse FIXE (pas de freejoint ; le G1-D n'a pas de jambes ; base, roues,
+  colonne de levage et rotation du buste figées ; aucun équilibre à gérer).
+- Modèle du robot : ~/tars_med_ws/models/g1_dex1.xml, GÉNÉRÉ par models/build_g1_dex1.py
+  depuis src/unitree_ros/robots/g1_d_description/g1_d_with_dex1_1.urdf (ne pas l'éditer
+  à la main : modifier le script et le relancer).
+- Pince en simulation : actionneurs left_gripper / right_gripper, consigne = écart/2
+  (0 = fermée, 0.041 = ouverte 82 mm) ; serrer = consigne -0.03, la force de serrage
+  est alors actuator_forcerange (5–120 N).
+- Manipulation CODÉE EN DUR : les objets ont des emplacements fixes sur le plateau.
+  Pour chaque objet, une séquence de poses articulaires :
+  pre_saisie -> saisie -> fermeture -> levee -> remise.
+- Plateau et objets : dépôt équipe src/PC-simu (github ESME-ADOPT-AI-HACKATHON/PC-simu).
+  Plateau à 9 cases (plateau.xml, cases.json), fixé au torse ; 1 objet par case :
+  1 seringue, 2 gaz, 3 gants, 4 pansement_compressif, 5 pansement_thoracique,
+  6 aiguille_decomp, 7 pince_stylo, 8 rouleau, 9 ciseaux.
+  Chaque objet doit tenir dans sa case ET dans cases.json["ouverture_max"] de la pince.
+- PC-simu utilise un G1 29 DDL (mujoco_menagerie, lien `assets` à créer) + Dex1-1,
+  et MuJoCo 3.3.7 ; son build_scene.py régénère objets.xml (cylindres de test).
+- MON dépôt git = ~/tars_med_ws -> github ESME-ADOPT-AI-HACKATHON/thomas (branche main).
+  src/ est ignoré (chaque dépôt y a son propre git). Ne jamais pousser dans PC-simu.
+- MON travail sur les objets : ~/tars_med_ws/objets/objets_medicaux.py (définitions en
+  primitives) génère objets_medicaux.xml, g1_tars_medical.xml, scene_medicale.xml DANS
+  PC-simu (non suivis là-bas) + copie dans objets/genere/ ; objets/voir_objets.py =
+  vérif sans robot. Ne pas modifier les fichiers existants de PC-simu.
+- Objets modélisés : seringue (case 1, à plat, cotes du plan : poussoir Ø20x16,
+  collerette 36x2, corps Ø22x94, embout Ø10x36, 15 g) ;
+  compresse = "gaz" (case 2, cylindre Ø30x70 couché, axe selon la largeur de la case,
+  10 g). OBJET MOU déjà mesuré pincé : à la saisie, ne pas fermer sous 30 mm, force
+  faible (~10 N) ; frottement de roulement fort (condim 6) pour qu'il ne roule pas ;
+  rouleau de sparadrap (case 8, tube Ø35/Ø25 x 25 mm, 12 g) en anneau de 24 boîtes
+  (trou réellement vide), posé À PLAT sur une face (choix équipe, ROULEAU_POSE="debout").
+  Prise délicate : Ø35 > ouverture_max 33 mm de la case 8 -> prendre la paroi
+  (un mors dans le trou) ou serrer le haut du rouleau (entre 20 et 25 mm de haut).
+  ciseaux (case 9, à plat, 152 x 65 mm, 45 g) : anneaux en capsules (épaisseur 10 mm),
+  lame unique en 3 boîtes effilées (épaisseur 3 mm, acier), prise prévue sur le corps
+  plastique près du pivot. Plus grands que la case (95 x 140) : posés EN BIAIS, angle
+  cherché par placer_dans_case() -> 122,25°, retournés, jeu 0,6 mm seulement.
+- Cases 3 à 7 = objets plats, gardés en cylindres de test pour l'instant.
+- Réutiliser au maximum les ressources Unitree existantes plutôt que tout refaire.
+
+## Façon de travailler
+- Rendu headless possible : MUJOCO_GL=egl. Sauvegarder des PNG dans debug/
+  aux étapes clés pour vérifier visuellement.
+- Avancer par petites étapes testables, lancer le code et vérifier
+  avant de passer à la suite.
+- Ne jamais modifier src/unitree_mujoco (dépôt figé) : copier ce dont on a besoin.
+- Priorité : une démo qui marche > une solution élégante.
