@@ -1,16 +1,16 @@
 """Objets médicaux du plateau, modélisés en primitives MuJoCo.
 
-Ce script vit dans ~/tars_med_ws/objets (dépôt "thomas") et travaille sur le dépôt
-équipe PC-simu (variable PC_SIMU, défaut ~/tars_med_ws/src/PC-simu), sans modifier
-ses fichiers : objets.xml, g1_tars.xml, scene_tars.xml restent intacts.
-Il génère trois fichiers DANS PC-simu (les includes MuJoCo y sont relatifs),
-et en garde une copie dans objets/genere/ :
+Ce script vit dans ~/tars_med_ws/objets (dépôt "thomas"). Il travaille dans
+~/tars_med_ws/scene (variable SCENE), qui contient une COPIE des fichiers de scène
+de PC-simu (voir scene/SOURCE_PC-SIMU.txt) : le dépôt PC-simu n'est jamais touché.
+Il génère dans scene/ :
     objets_medicaux.xml    les 9 corps libres : les objets modélisés ci-dessous,
                            les cylindres de test d'objets.xml pour les autres cases
-    g1_tars_medical.xml    copie de g1_tars.xml, keyframe des objets recalée
+    g1_tars_medical.xml    copie de g1_tars.xml : keyframe des objets recalée
+                           + triangles des sangles (scene/sangles.py)
     scene_medicale.xml     copie de scene_tars.xml qui inclut les deux fichiers ci-dessus
 
-Lancer, après build_scene.py de PC-simu (on part de objets.xml qu'il a généré) :
+Lancer :
     python3 ~/tars_med_ws/objets/objets_medicaux.py
     python3 ~/tars_med_ws/objets/voir_objets.py      # vérification sans le robot
 
@@ -22,13 +22,14 @@ import math
 import os
 import pathlib
 import re
-import shutil
+import sys
 
 import numpy as np
 
-# Dossier du dépôt équipe PC-simu : on y lit et on y écrit les XML.
-ICI = pathlib.Path(os.environ.get("PC_SIMU", os.path.expanduser("~/tars_med_ws/src/PC-simu")))
-GENERE = pathlib.Path(__file__).resolve().parent / "genere"   # copie versionnée des XML
+# Dossier de scène (copie de PC-simu dans le dépôt thomas) : on y lit et on y écrit les XML.
+ICI = pathlib.Path(os.environ.get("SCENE", os.path.expanduser("~/tars_med_ws/scene")))
+sys.path.insert(0, str(ICI))
+import sangles                                     # triangles des sangles (scene/sangles.py)
 CONTACT = 'condim="4" friction="1.0 0.02 0.001"'   # = config.CONTACT_OBJET
 
 PLASTIQUE = "0.92 0.94 0.96 0.85"
@@ -387,6 +388,7 @@ def build():
     q = q[:n_robot] + sum([["%.4f" % c for c in p] + ["%.6f" % c for c in qu]
                            for p, qu in zip(poses, quats)], [])
     g = re.sub(r'qpos="[^"]*"', 'qpos="%s"' % " ".join(q), g, count=1)
+    g = sangles.inserer(g)                         # triangles épaule -> plateau
     (ICI / "g1_tars_medical.xml").write_text(g)
 
     s = (ICI / "scene_tars.xml").read_text()
@@ -395,11 +397,7 @@ def build():
     s = s.replace('model="tars_bench"', 'model="tars_bench_medical"')
     (ICI / "scene_medicale.xml").write_text(s)
 
-    GENERE.mkdir(exist_ok=True)
-    for n in ("objets_medicaux.xml", "g1_tars_medical.xml", "scene_medicale.xml"):
-        shutil.copy2(ICI / n, GENERE / n)
     print("écrit dans %s : objets_medicaux.xml, g1_tars_medical.xml, scene_medicale.xml" % ICI)
-    print("copie dans %s" % GENERE)
     for nom, p in zip(tests, poses):
         print("  %-22s %-9s %s" % (nom, "MODÈLE" if nom in OBJETS_MED else "cylindre", np.round(p, 4)))
 

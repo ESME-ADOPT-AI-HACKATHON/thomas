@@ -42,10 +42,25 @@ La vision et la reconnaissance vocale sont faites par d'autres équipes.
   et MuJoCo 3.3.7 ; son build_scene.py régénère objets.xml (cylindres de test).
 - MON dépôt git = ~/tars_med_ws -> github ESME-ADOPT-AI-HACKATHON/thomas (branche main).
   src/ est ignoré (chaque dépôt y a son propre git). Ne jamais pousser dans PC-simu.
+- On ne modifie JAMAIS PC-simu : ses fichiers de scène (g1_tars.xml, plateau.xml,
+  ceinture.xml, objets.xml, scene_tars.xml, cases.json, config.py, meshes_dex1/) sont
+  COPIÉS dans ~/tars_med_ws/scene (commit source dans scene/SOURCE_PC-SIMU.txt).
+  Maillages G1 : clone partiel src/mujoco_menagerie (sparse unitree_g1) +
+  scene/installer_assets.sh -> scene/assets (non versionné).
+- ROBOT CIBLE = G1-D sur BASE MOBILE (consigne de l'utilisateur, 2026-12-03 : « il faut
+  rester sur le G1 avec la base mobile »). La scène scene/ utilise ENCORE le G1 29 DDL à
+  jambes de PC-simu (tenu par un harnais) : provisoire. À terme, plateau + objets + sangles
+  doivent être montés sur models/g1_dex1.xml (G1-D).
 - MON travail sur les objets : ~/tars_med_ws/objets/objets_medicaux.py (définitions en
   primitives) génère objets_medicaux.xml, g1_tars_medical.xml, scene_medicale.xml DANS
-  PC-simu (non suivis là-bas) + copie dans objets/genere/ ; objets/voir_objets.py =
-  vérif sans robot. Ne pas modifier les fichiers existants de PC-simu.
+  scene/ (variable SCENE) ; objets/voir_objets.py = vérif sans robot.
+- Sangles (scene/sangles.py, insérées dans g1_tars_medical.xml) : plateau porté comme
+  un plateau de vendeur de beignets. De chaque côté, plaque triangulaire fixe (4 mm,
+  orange translucide) sur torso_link : A = haut de l'épaule côté cou (0.03, ±0.07, 0.30),
+  B = coin avant extérieur, C = coin arrière extérieur du plateau (haut du rebord).
+  Interdit au bras de passer SOUS la sangle ; libre au-dessus/sur le côté ; aucun contact
+  au repos. Contact exclu avec shoulder_pitch/roll. Obstacle physique seulement (l'IK
+  de l'équipe ne le connaît pas).
 - Objets modélisés : seringue (case 1, à plat, cotes du plan : poussoir Ø20x16,
   collerette 36x2, corps Ø22x94, embout Ø10x36, 15 g) ;
   compresse = "gaz" (case 2, cylindre Ø30x70 couché, axe selon la largeur de la case,

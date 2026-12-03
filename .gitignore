@@ -4,6 +4,8 @@ install/
 log/
 # dépôts tiers et dépôts équipe (chacun a son propre git)
 src/
+# maillages G1 (liens vers mujoco_menagerie), recréés par scene/installer_assets.sh
+scene/assets/
 # python
 __pycache__/
 *.pyc
