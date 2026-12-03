@@ -66,8 +66,6 @@
     <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
     <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
-      <mesh name="sangle_gauche" vertex="0.03000 0.07189 0.30066 0.34900 0.21189 -0.09934 0.05100 0.21189 -0.09934 0.03000 0.06811 0.29934 0.34900 0.20811 -0.10066 0.05100 0.20811 -0.10066"/>
-    <mesh name="sangle_droite" vertex="0.03000 -0.06811 0.29934 0.34900 -0.20811 -0.10066 0.05100 -0.20811 -0.10066 0.03000 -0.07189 0.30066 0.34900 -0.21189 -0.09934 0.05100 -0.21189 -0.09934"/>
   </asset>
   <worldbody>
     <light pos="0 0 3.5" dir="0 0 -1" directional="true" />
@@ -147,75 +145,6 @@
                 <geom name="v_Yaw_Link_0" type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="Yaw_Link" class="visual" />
                 <geom name="c_Yaw_Link_0" type="mesh" mesh="Yaw_Link" class="collision" />
                 <body name="torso_link" pos="-0.0023536 -4.8782e-05 0.104009">
-            <!-- sangles : scene/sangles.py -->
-            <body name="sangle_gauche">
-              <geom name="sangle_gauche" type="mesh" mesh="sangle_gauche" rgba="1 0.45 0 0.35"
-                    contype="1" conaffinity="1" group="0" density="0"/>
-            </body>
-            <body name="sangle_droite">
-              <geom name="sangle_droite" type="mesh" mesh="sangle_droite" rgba="1 0.45 0 0.35"
-                    contype="1" conaffinity="1" group="0" density="0"/>
-            </body>
-<!-- plateau + ceinture : copies de PC-simu -->
-  <body name="plateau" pos="0.2 0.0 -0.13">
-    <geom name="plat_fond" type="box" size="0.1340 0.1950 0.0050" pos="0.0000 0.0000 -0.0050" rgba="0.75 0.76 0.78 1" density="600"/>
-    <geom name="plat_ar" type="box" size="0.0075 0.2100 0.0150" pos="-0.1415 0.0000 0.0150" rgba="0.75 0.76 0.78 1" density="600"/>
-    <geom name="plat_av" type="box" size="0.0075 0.2100 0.0150" pos="0.1415 0.0000 0.0150" rgba="0.75 0.76 0.78 1" density="600"/>
-    <geom name="plat_d" type="box" size="0.1340 0.0075 0.0150" pos="0.0000 -0.2025 0.0150" rgba="0.75 0.76 0.78 1" density="600"/>
-    <geom name="plat_g" type="box" size="0.1340 0.0075 0.0150" pos="0.0000 0.2025 0.0150" rgba="0.75 0.76 0.78 1" density="600"/>
-    <geom name="c1_av" type="box" size="0.0050 0.0290 0.0100" pos="0.0560 -0.1660 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c1_g" type="box" size="0.0925 0.0050 0.0100" pos="-0.0415 -0.1320 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_1" pos="-0.0415 -0.1660 0.010" size="0.012" group="0"/>
-    <geom name="c2_av" type="box" size="0.0050 0.0405 0.0100" pos="-0.0590 -0.0865 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c2_d" type="box" size="0.0350 0.0050 0.0100" pos="-0.0990 -0.1320 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c2_g" type="box" size="0.0350 0.0050 0.0100" pos="-0.0990 -0.0410 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_2" pos="-0.0990 -0.0865 0.010" size="0.012" group="0"/>
-    <geom name="c3_av" type="box" size="0.0050 0.0415 0.0100" pos="-0.0590 0.0055 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c3_d" type="box" size="0.0350 0.0050 0.0100" pos="-0.0990 -0.0410 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c3_g" type="box" size="0.0350 0.0050 0.0100" pos="-0.0990 0.0520 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_3" pos="-0.0990 0.0055 0.010" size="0.012" group="0"/>
-    <geom name="c4_av" type="box" size="0.0050 0.0690 0.0100" pos="0.0340 0.1260 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c4_d" type="box" size="0.0815 0.0050 0.0100" pos="-0.0525 0.0520 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_4" pos="-0.0525 0.1260 0.010" size="0.012" group="0"/>
-    <geom name="c5_ar" type="box" size="0.0050 0.0525 0.0100" pos="-0.0540 -0.0745 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c5_av" type="box" size="0.0050 0.0525 0.0100" pos="0.0560 -0.0745 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c5_d" type="box" size="0.0500 0.0050 0.0100" pos="0.0010 -0.1320 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c5_g" type="box" size="0.0500 0.0050 0.0100" pos="0.0010 -0.0170 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_5" pos="0.0010 -0.0745 0.010" size="0.012" group="0"/>
-    <geom name="c6_ar" type="box" size="0.0050 0.0295 0.0100" pos="-0.0540 0.0175 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c6_av" type="box" size="0.0050 0.0295 0.0100" pos="0.0560 0.0175 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c6_d" type="box" size="0.0500 0.0050 0.0100" pos="0.0010 -0.0170 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c6_g" type="box" size="0.0500 0.0050 0.0100" pos="0.0010 0.0520 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_6" pos="0.0010 0.0175 0.010" size="0.012" group="0"/>
-    <geom name="c7_ar" type="box" size="0.0050 0.0865 0.0100" pos="0.0560 -0.1085 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c7_g" type="box" size="0.0365 0.0050 0.0100" pos="0.0975 -0.0170 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_7" pos="0.0975 -0.1085 0.010" size="0.012" group="0"/>
-    <geom name="c8_ar" type="box" size="0.0050 0.0285 0.0100" pos="0.0560 0.0165 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c8_d" type="box" size="0.0365 0.0050 0.0100" pos="0.0975 -0.0170 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c8_g" type="box" size="0.0365 0.0050 0.0100" pos="0.0975 0.0500 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_8" pos="0.0975 0.0165 0.010" size="0.012" group="0"/>
-    <geom name="c9_ar" type="box" size="0.0050 0.0700 0.0100" pos="0.0340 0.1250 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <geom name="c9_d" type="box" size="0.0475 0.0050 0.0100" pos="0.0865 0.0500 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
-    <site name="comp_9" pos="0.0865 0.1250 0.010" size="0.012" group="0"/>
-  </body>
-  <body name="ceinture" pos="-0.1410 0.0000 -0.0290">
-    <geom name="ceint_dos" type="box" size="0.0100 0.1400 0.0400" pos="0.0420 0.0000 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint1_fond" type="box" size="0.0380 0.0380 0.0040" pos="0.0000 -0.0940 -0.0400" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint1_av" type="box" size="0.0040 0.0380 0.0400" pos="-0.0420 -0.0940 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint1_g" type="box" size="0.0380 0.0040 0.0400" pos="0.0000 -0.0520 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint1_d" type="box" size="0.0380 0.0040 0.0400" pos="0.0000 -0.1360 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <site name="ceint_1" pos="0 -0.0940 -0.0360" size="0.010" group="0"/>
-    <geom name="ceint2_fond" type="box" size="0.0380 0.0380 0.0040" pos="0.0000 0.0000 -0.0400" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint2_av" type="box" size="0.0040 0.0380 0.0400" pos="-0.0420 0.0000 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint2_g" type="box" size="0.0380 0.0040 0.0400" pos="0.0000 0.0420 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint2_d" type="box" size="0.0380 0.0040 0.0400" pos="0.0000 -0.0420 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <site name="ceint_2" pos="0 0.0000 -0.0360" size="0.010" group="0"/>
-    <geom name="ceint3_fond" type="box" size="0.0380 0.0380 0.0040" pos="0.0000 0.0940 -0.0400" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint3_av" type="box" size="0.0040 0.0380 0.0400" pos="-0.0420 0.0940 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint3_g" type="box" size="0.0380 0.0040 0.0400" pos="0.0000 0.1360 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <geom name="ceint3_d" type="box" size="0.0380 0.0040 0.0400" pos="0.0000 0.0520 0.0000" rgba="0.22 0.23 0.26 1" density="500"/>
-    <site name="ceint_3" pos="0 0.0940 -0.0360" size="0.010" group="0"/>
-  </body>
                   <inertial pos="0.002601 0.000257 0.153719" quat="0.999683 0.00171655 0.0248299 -0.00373138" mass="8.562" diaginertia="0.065762 0.0535348 0.0307215" />
                   <geom name="v_torso_link_0" type="mesh" rgba="0.7 0.7 0.7 1" mesh="torso_link" class="visual" />
                   <geom name="c_torso_link_0" type="mesh" mesh="torso_link" class="collision" />
@@ -381,6 +310,57 @@
         <geom name="c_Lidar_Link_0" type="mesh" mesh="Lidar_Link" class="collision" />
       </body>
     </body>
+  <!-- table + plateau (copie PC-simu) -->
+    <body name="table" pos="0 0 0">
+      <geom name="table_dessus" type="box" size="0.2700 0.4000 0.0150" pos="0.4334 0 0.6950" rgba="0.55 0.42 0.30 1"/>
+      <geom name="table_pied_0" type="box" size="0.02 0.02 0.3400" pos="0.6734 0.3700 0.3400" rgba="0.45 0.34 0.24 1"/>
+      <geom name="table_pied_1" type="box" size="0.02 0.02 0.3400" pos="0.6734 -0.3700 0.3400" rgba="0.45 0.34 0.24 1"/>
+      <geom name="table_pied_2" type="box" size="0.02 0.02 0.3400" pos="0.1934 0.3700 0.3400" rgba="0.45 0.34 0.24 1"/>
+      <geom name="table_pied_3" type="box" size="0.02 0.02 0.3400" pos="0.1934 -0.3700 0.3400" rgba="0.45 0.34 0.24 1"/>
+    </body>
+    <body name="support_plateau" pos="0.05337 0.00017 0.85001">
+  <body name="plateau" pos="0.2 0.0 -0.13">
+    <geom name="plat_fond" type="box" size="0.1340 0.1950 0.0050" pos="0.0000 0.0000 -0.0050" rgba="0.75 0.76 0.78 1" density="600"/>
+    <geom name="plat_ar" type="box" size="0.0075 0.2100 0.0150" pos="-0.1415 0.0000 0.0150" rgba="0.75 0.76 0.78 1" density="600"/>
+    <geom name="plat_av" type="box" size="0.0075 0.2100 0.0150" pos="0.1415 0.0000 0.0150" rgba="0.75 0.76 0.78 1" density="600"/>
+    <geom name="plat_d" type="box" size="0.1340 0.0075 0.0150" pos="0.0000 -0.2025 0.0150" rgba="0.75 0.76 0.78 1" density="600"/>
+    <geom name="plat_g" type="box" size="0.1340 0.0075 0.0150" pos="0.0000 0.2025 0.0150" rgba="0.75 0.76 0.78 1" density="600"/>
+    <geom name="c1_av" type="box" size="0.0050 0.0290 0.0100" pos="0.0560 -0.1660 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c1_g" type="box" size="0.0925 0.0050 0.0100" pos="-0.0415 -0.1320 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_1" pos="-0.0415 -0.1660 0.010" size="0.012" group="0"/>
+    <geom name="c2_av" type="box" size="0.0050 0.0405 0.0100" pos="-0.0590 -0.0865 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c2_d" type="box" size="0.0350 0.0050 0.0100" pos="-0.0990 -0.1320 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c2_g" type="box" size="0.0350 0.0050 0.0100" pos="-0.0990 -0.0410 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_2" pos="-0.0990 -0.0865 0.010" size="0.012" group="0"/>
+    <geom name="c3_av" type="box" size="0.0050 0.0415 0.0100" pos="-0.0590 0.0055 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c3_d" type="box" size="0.0350 0.0050 0.0100" pos="-0.0990 -0.0410 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c3_g" type="box" size="0.0350 0.0050 0.0100" pos="-0.0990 0.0520 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_3" pos="-0.0990 0.0055 0.010" size="0.012" group="0"/>
+    <geom name="c4_av" type="box" size="0.0050 0.0690 0.0100" pos="0.0340 0.1260 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c4_d" type="box" size="0.0815 0.0050 0.0100" pos="-0.0525 0.0520 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_4" pos="-0.0525 0.1260 0.010" size="0.012" group="0"/>
+    <geom name="c5_ar" type="box" size="0.0050 0.0525 0.0100" pos="-0.0540 -0.0745 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c5_av" type="box" size="0.0050 0.0525 0.0100" pos="0.0560 -0.0745 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c5_d" type="box" size="0.0500 0.0050 0.0100" pos="0.0010 -0.1320 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c5_g" type="box" size="0.0500 0.0050 0.0100" pos="0.0010 -0.0170 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_5" pos="0.0010 -0.0745 0.010" size="0.012" group="0"/>
+    <geom name="c6_ar" type="box" size="0.0050 0.0295 0.0100" pos="-0.0540 0.0175 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c6_av" type="box" size="0.0050 0.0295 0.0100" pos="0.0560 0.0175 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c6_d" type="box" size="0.0500 0.0050 0.0100" pos="0.0010 -0.0170 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c6_g" type="box" size="0.0500 0.0050 0.0100" pos="0.0010 0.0520 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_6" pos="0.0010 0.0175 0.010" size="0.012" group="0"/>
+    <geom name="c7_ar" type="box" size="0.0050 0.0865 0.0100" pos="0.0560 -0.1085 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c7_g" type="box" size="0.0365 0.0050 0.0100" pos="0.0975 -0.0170 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_7" pos="0.0975 -0.1085 0.010" size="0.012" group="0"/>
+    <geom name="c8_ar" type="box" size="0.0050 0.0285 0.0100" pos="0.0560 0.0165 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c8_d" type="box" size="0.0365 0.0050 0.0100" pos="0.0975 -0.0170 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c8_g" type="box" size="0.0365 0.0050 0.0100" pos="0.0975 0.0500 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_8" pos="0.0975 0.0165 0.010" size="0.012" group="0"/>
+    <geom name="c9_ar" type="box" size="0.0050 0.0700 0.0100" pos="0.0340 0.1250 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <geom name="c9_d" type="box" size="0.0475 0.0050 0.0100" pos="0.0865 0.0500 0.0100" rgba="0.65 0.66 0.68 1" density="600"/>
+    <site name="comp_9" pos="0.0865 0.1250 0.010" size="0.012" group="0"/>
+  </body>
+    </body>
   <!-- objets : objets/objets_medicaux.py -->
 <!-- GÉNÉRÉ par objets_medicaux.py -->
   <body name="seringue" pos="0.2118 -0.1658 0.7320" quat="1.000000 0.000000 0.000000 0.000000">
@@ -523,10 +503,6 @@
   </body>
   </worldbody>
   <contact>
-    <exclude body1="sangle_gauche" body2="left_shoulder_pitch_link"/>
-    <exclude body1="sangle_gauche" body2="left_shoulder_roll_link"/>
-    <exclude body1="sangle_droite" body2="right_shoulder_pitch_link"/>
-    <exclude body1="sangle_droite" body2="right_shoulder_roll_link"/>
     <exclude body1="torso_link" body2="left_shoulder_roll_link" />
     <exclude body1="left_wrist_yaw_link" body2="left_dex1_finger_link_1" />
     <exclude body1="left_wrist_yaw_link" body2="left_dex1_finger_link_2" />

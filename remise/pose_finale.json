@@ -1,0 +1,38 @@
+{
+ "nom": "B2",
+ "choisie": "2026-12-03, par l'utilisateur (B2 = variante naturelle de B, B gardait le poignet en butée)",
+ "description": "bras droit levé sur le côté (~115°), coude plié, pince verticale vers le bas, mors avant/arrière ; marge >= 15° à chaque butée",
+ "tcp": [
+  0.1425,
+  -0.4475,
+  1.0054
+ ],
+ "hauteur_main_m": 1.005,
+ "articulations": [
+  "right_shoulder_pitch",
+  "right_shoulder_roll",
+  "right_shoulder_yaw",
+  "right_elbow",
+  "right_wrist_roll",
+  "right_wrist_pitch",
+  "right_wrist_yaw"
+ ],
+ "q": [
+  0.0,
+  -1.98968,
+  1.0472,
+  1.0472,
+  0.88489,
+  -1.31435,
+  1.35263
+ ],
+ "ancienne_B": [
+  2.668,
+  -1.1883,
+  -1.3502,
+  0.6675,
+  -1.8416,
+  -1.5203,
+  -1.5187
+ ]
+}

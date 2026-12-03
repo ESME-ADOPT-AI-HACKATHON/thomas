@@ -3,7 +3,8 @@
   2) de passer SOUS la sangle (lever le bras devant, coude plié)       -> bloqués
 Physique réelle (actionneurs de position de l'équipe). La plaque devient ROUGE quand
 un bras la touche ; les points de contact sont affichés.
-Robot : G1-D sur base mobile (scene_g1d_medicale.xml, torse fixe). Option
+ABANDONNÉ le 2026-12-03 (sangles refusées, plateau posé sur une table) : gardé pour mémoire.
+Robot : G1-D sur base mobile (scene_g1d_sangles.xml, torse fixe). Option
 --g1-pcsimu : ancien G1 à jambes de PC-simu (tenu par un harnais, taille figée).
 
 Lancement depuis le terminal Ubuntu (fenêtre MuJoCo via WSLg) :
@@ -19,7 +20,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 SANS_ECRAN = "--sans-ecran" in sys.argv
 
 # G1-D sur base mobile (scène principale) ; --g1-pcsimu = ancien G1 à jambes de PC-simu
-SCENE = "scene_medicale.xml" if "--g1-pcsimu" in sys.argv else "scene_g1d_medicale.xml"
+# (la scène principale n'a plus de sangles depuis le 2026-12-03 : plateau sur une table)
+SCENE = "scene_medicale.xml" if "--g1-pcsimu" in sys.argv else "scene_g1d_sangles.xml"
 m = mujoco.MjModel.from_xml_path(os.path.join(ICI, SCENE))
 d = mujoco.MjData(m)
 mujoco.mj_resetDataKeyframe(m, d, 0)
