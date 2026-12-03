@@ -14,8 +14,10 @@ avec le torse et ne touchent ni le torse ni le plateau. Elles entrent en collisi
 avec le bras (sauf épaule pitch/roll, où la sangle est attachée) et avec les objets.
 Coordonnées dans le repère de torso_link, en mètres.
 
-Utilisé par objets/objets_medicaux.py pour produire scene/g1_tars_medical.xml.
+Utilisé par objets/objets_medicaux.py (scene/g1_tars_medical.xml, G1 PC-simu) et
+par scene/build_scene_g1d.py (scene/scene_g1d_medicale.xml, G1-D base mobile).
 """
+import re
 import numpy as np
 
 EPAISSEUR = 0.004
@@ -67,9 +69,10 @@ def inserer(xml):
         for b in ("shoulder_pitch_link", "shoulder_roll_link"):
             excl.append('    <exclude body1="sangle_%s" body2="%s_%s"/>' % (cote, side, b))
     xml = xml.replace("</asset>", "\n".join(assets) + "\n  </asset>", 1)
-    xml = xml.replace('<body name="torso_link">',
-                      '<body name="torso_link">\n            <!-- sangles : scene/sangles.py -->\n'
-                      + "\n".join(corps), 1)
+    # <body name="torso_link"> (PC-simu) ou <body name="torso_link" pos=... > (G1-D)
+    xml = re.sub(r'(<body name="torso_link"[^>]*>)',
+                 lambda mo: mo.group(1) + "\n            <!-- sangles : scene/sangles.py -->\n"
+                 + "\n".join(corps), xml, count=1)
     bloc = "\n".join(excl)
     if "<contact>" in xml:
         xml = xml.replace("<contact>", "<contact>\n" + bloc, 1)

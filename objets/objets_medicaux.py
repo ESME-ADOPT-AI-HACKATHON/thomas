@@ -401,6 +401,10 @@ def build():
     for nom, p in zip(tests, poses):
         print("  %-22s %-9s %s" % (nom, "MODÈLE" if nom in OBJETS_MED else "cylindre", np.round(p, 4)))
 
+    # scène principale : G1-D sur base mobile (scene/scene_g1d_medicale.xml)
+    import build_scene_g1d
+    build_scene_g1d.build()
+
 
 if __name__ == "__main__":
     build()

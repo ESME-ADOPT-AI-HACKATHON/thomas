@@ -3,10 +3,10 @@
   2) de passer SOUS la sangle (lever le bras devant, coude plié)       -> bloqués
 Physique réelle (actionneurs de position de l'équipe). La plaque devient ROUGE quand
 un bras la touche ; les points de contact sont affichés.
-Le robot est tenu par le harnais de la scène et la taille est figée : seuls les
-bras bougent, le plateau ne bascule pas.
+Robot : G1-D sur base mobile (scene_g1d_medicale.xml, torse fixe). Option
+--g1-pcsimu : ancien G1 à jambes de PC-simu (tenu par un harnais, taille figée).
 
-Lancement (fenêtre MuJoCo via WSLg) :
+Lancement depuis le terminal Ubuntu (fenêtre MuJoCo via WSLg) :
     python3 ~/tars_med_ws/scene/demo_sangles.py
 Sans écran (vérif + image dans debug/) :
     MUJOCO_GL=egl python3 ~/tars_med_ws/scene/demo_sangles.py --sans-ecran
@@ -18,7 +18,9 @@ import mujoco
 ICI = os.path.dirname(os.path.abspath(__file__))
 SANS_ECRAN = "--sans-ecran" in sys.argv
 
-m = mujoco.MjModel.from_xml_path(os.path.join(ICI, "scene_medicale.xml"))
+# G1-D sur base mobile (scène principale) ; --g1-pcsimu = ancien G1 à jambes de PC-simu
+SCENE = "scene_medicale.xml" if "--g1-pcsimu" in sys.argv else "scene_g1d_medicale.xml"
+m = mujoco.MjModel.from_xml_path(os.path.join(ICI, SCENE))
 d = mujoco.MjData(m)
 mujoco.mj_resetDataKeyframe(m, d, 0)
 mujoco.mj_forward(m, d)
@@ -35,8 +37,12 @@ RGBA_NORMAL = m.geom_rgba[SANGLES[0]].copy()
 RGBA_TOUCHE = np.array([1.0, 0.0, 0.0, 0.7])
 
 ART = ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow")
-act = {(c, a): mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_ACTUATOR, "%s_%s_joint" % (c, a))
-       for c in ("left", "right") for a in ART}
+def actionneur(c, a):           # G1-D : "left_elbow" ; PC-simu : "left_elbow_joint"
+    i = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_ACTUATOR, "%s_%s" % (c, a))
+    return i if i >= 0 else mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_ACTUATOR, "%s_%s_joint" % (c, a))
+
+
+act = {(c, a): actionneur(c, a) for c in ("left", "right") for a in ART}
 repos = {k: float(d.ctrl[i]) for k, i in act.items()}
 
 # Démonstrations : (titre, résultat attendu, suite de poses).

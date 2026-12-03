@@ -48,9 +48,13 @@ La vision et la reconnaissance vocale sont faites par d'autres équipes.
   Maillages G1 : clone partiel src/mujoco_menagerie (sparse unitree_g1) +
   scene/installer_assets.sh -> scene/assets (non versionné).
 - ROBOT CIBLE = G1-D sur BASE MOBILE (consigne de l'utilisateur, 2026-12-03 : « il faut
-  rester sur le G1 avec la base mobile »). La scène scene/ utilise ENCORE le G1 29 DDL à
-  jambes de PC-simu (tenu par un harnais) : provisoire. À terme, plateau + objets + sangles
-  doivent être montés sur models/g1_dex1.xml (G1-D).
+  rester sur le G1 avec la base mobile »). SCÈNE PRINCIPALE = scene/scene_g1d_medicale.xml,
+  GÉNÉRÉE par scene/build_scene_g1d.py (appelé par objets_medicaux.py) : models/g1_dex1.xml
+  + plateau.xml et ceinture.xml fixés sur torso_link (même repère torse que PC-simu,
+  ceinture en (-0.141, 0, -0.029)) + sangles + objets décalés de (torse G1-D − torse
+  PC-simu) ; keyframe "repos" (bras 0.2/±0.2/0/1.28, pinces ouvertes 0.041).
+  Actionneurs G1-D : left_shoulder_pitch, …, left_gripper (sans suffixe _joint).
+  scene_medicale.xml (G1 à jambes PC-simu) = gardée pour compatibilité seulement.
 - MON travail sur les objets : ~/tars_med_ws/objets/objets_medicaux.py (définitions en
   primitives) génère objets_medicaux.xml, g1_tars_medical.xml, scene_medicale.xml DANS
   scene/ (variable SCENE) ; objets/voir_objets.py = vérif sans robot.
