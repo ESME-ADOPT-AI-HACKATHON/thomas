@@ -67,8 +67,11 @@ La vision et la reconnaissance vocale sont faites par d'autres équipes.
   de l'équipe ne le connaît pas).
 - Objets modélisés : seringue (case 1, à plat, cotes du plan : poussoir Ø20x16,
   collerette 36x2, corps Ø22x94, embout Ø10x36, 15 g) ;
-  compresse = "gaz" (case 2, cylindre Ø30x70 couché, axe selon la largeur de la case,
-  10 g). OBJET MOU déjà mesuré pincé : à la saisie, ne pas fermer sous 30 mm, force
+  compresse = "gaz" (cylindre Ø30x70 couché, 10 g), DÉPLACÉE le 2026-12-03 dans la
+  case 6 (case centrale, derrière le rouleau, à côté de la Micropore ; champ case=6 de
+  COMPRESSE), axe selon x (profondeur 100 mm), jeu 14,5 mm ; case 2 vide. Le corps
+  garde le nom "gaz" (cases.json dit encore case 6 = aiguille_decomp : à signaler à
+  l'équipe). OBJET MOU déjà mesuré pincé : à la saisie, ne pas fermer sous 30 mm, force
   faible (~10 N) ; frottement de roulement fort (condim 6) pour qu'il ne roule pas ;
   rouleau de sparadrap (case 8, tube Ø35/Ø25 x 25 mm, 12 g) en anneau de 24 boîtes
   (trou réellement vide), posé À PLAT sur une face (choix équipe, ROULEAU_POSE="debout").
@@ -82,7 +85,23 @@ La vision et la reconnaissance vocale sont faites par d'autres équipes.
   3M Micropore 87 x 58 x 34 mm, 55 g, à plat, coins arrondis r 6 mm (2 boîtes + 4
   cylindres) ; corps toujours nommé "pansement_thoracique" (cases.json, keyframe).
   Prise : serrer les 58 mm (<= ouverture_max 65), au-dessus des cloisons (dépasse de 14 mm).
-- Cases 3, 4, 6, 7 = objets plats, gardés en cylindres de test pour l'instant.
+- Boîte de Doliprane (2026-12-03) : pavé jaune 76 x 42 x 19 mm, 20 g, à plat, corps
+  "doliprane" (nouveau, absent de cases.json), en case 7 (devant la seringue), 76 mm
+  selon y, jeu 15,5 mm ; ne dépasse pas des cloisons (20 mm) -> mors à descendre dans la case.
+- Pack de 8 unidoses de sérum physiologique (2026-12-03) : corps "serum_phy" (absent de
+  cases.json), case 4 (grande case derrière les ciseaux, ex-pansement_compressif), un seul
+  corps rigide 4 x 2 = 58 x 24 x 80 mm, 50 g ; unidose = corps 14,5 x 12 x 57 + épaule en
+  3 marches + col + bouchon 11 x 7 x 11. COUCHÉ À PLAT (SERUM_POSE="a_plat", demande
+  utilisateur) : face 58 x 80 au sol, 24 mm de haut, bouchons vers l'avant (+x), jeu 40 mm.
+  Ne dépasse des cloisons que de 4 mm -> mors à descendre dans la case, serrer les 58 mm
+  au milieu des corps. (SERUM_POSE="debout" : 80 mm de haut, serrer les 24 mm.)
+- Repère de l'utilisateur pour « au-dessus / en dessous » : vue de dessus AVANT du
+  plateau EN HAUT (droite de l'image = droite du robot). Ex. case 6 « sous le rouleau »,
+  case 7 « au-dessus de la seringue ». (debug/objets_medicaux.png est dans l'autre sens.)
+- Cases 2, 3 = VIDES dans la scène (3 : objet plat pas encore modélisé ; 4 : sérum phy ;
+  2 : la compresse est partie en case 6)
+  (demande utilisateur 2026-12-03 : seulement les objets modélisés). Les cylindres de test
+  de PC-simu sont filtrés par GARDER_CYLINDRES_TEST = False dans objets_medicaux.py.
 - Réutiliser au maximum les ressources Unitree existantes plutôt que tout refaire.
 
 ## Façon de travailler

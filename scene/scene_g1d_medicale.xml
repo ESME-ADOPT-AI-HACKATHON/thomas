@@ -391,22 +391,12 @@
     <geom name="seringue_embout" type="cylinder" fromto="0.0380 0.0000 0.0000 0.0740 0.0000 0.0000" size="0.0050" density="332.1" rgba="0.95 0.95 0.95 1" condim="4" friction="1.0 0.02 0.001"/>
     <site name="seringue_prise" pos="-0.0090 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
   </body>
-  <body name="gaz" pos="0.1543 -0.0863 0.7360" quat="1.000000 0.000000 0.000000 0.000000">
+  <body name="gaz" pos="0.2543 0.0177 0.7360" quat="0.707107 0.000000 0.000000 0.707107">
     <freejoint name="gaz_free"/>
     <geom name="gaz_rouleau" type="cylinder" fromto="0.0000 -0.0350 0.0000 0.0000 0.0350 0.0000" size="0.0150" density="202.1" rgba="0.97 0.97 0.93 1" condim="6" friction="1.0 0.02 0.02"/>
     <geom name="gaz_trait_1" type="cylinder" fromto="0.0000 -0.0280 0.0000 0.0000 -0.0260 0.0000" size="0.0152" contype="0" conaffinity="0" density="0" rgba="0.15 0.35 0.85 1"/>
     <geom name="gaz_trait_2" type="cylinder" fromto="0.0000 0.0260 0.0000 0.0000 0.0280 0.0000" size="0.0152" contype="0" conaffinity="0" density="0" rgba="0.15 0.35 0.85 1"/>
     <site name="gaz_prise" pos="0.0000 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
-  </body>
-  <body name="gants" pos="0.1543 0.0057 0.7595">
-    <freejoint name="gants_free"/>
-    <geom name="gants_g" type="cylinder" size="0.0175 0.0385" mass="0.0296" rgba="0.85 0.55 0.25 1"
-          condim="4" friction="1.0 0.02 0.001"/>
-  </body>
-  <body name="pansement_compressif" pos="0.2008 0.1262 0.7660">
-    <freejoint name="pansement_compressif_free"/>
-    <geom name="pansement_compressif_g" type="cylinder" size="0.0300 0.0450" mass="0.1018" rgba="0.85 0.55 0.25 1"
-          condim="4" friction="1.0 0.02 0.001"/>
   </body>
   <body name="pansement_thoracique" pos="0.2543 -0.0743 0.7380" quat="1.000000 0.000000 0.000000 0.000000">
     <freejoint name="pansement_thoracique_free"/>
@@ -418,16 +408,6 @@
     <geom name="pansement_thoracique_coin_3" type="cylinder" fromto="-0.0230 -0.0375 -0.0170 -0.0230 -0.0375 0.0170" size="0.0060" density="183.7" rgba="0.96 0.96 0.97 1" condim="4" friction="1.0 0.02 0.001"/>
     <geom name="pansement_thoracique_etiquette" type="box" pos="0.0000 0.0000 0.0172" size="0.0230 0.0375 0.0003" contype="0" conaffinity="0" density="0" rgba="0.35 0.62 0.85 1"/>
     <site name="pansement_thoracique_prise" pos="0.0000 0.0000 0.0100" size="0.006" rgba="1 0 1 1" group="0"/>
-  </body>
-  <body name="aiguille_decomp" pos="0.2543 0.0177 0.7660">
-    <freejoint name="aiguille_decomp_free"/>
-    <geom name="aiguille_decomp_g" type="cylinder" size="0.0215 0.0450" mass="0.0523" rgba="0.85 0.55 0.25 1"
-          condim="4" friction="1.0 0.02 0.001"/>
-  </body>
-  <body name="pince_stylo" pos="0.3508 -0.1083 0.7660">
-    <freejoint name="pince_stylo_free"/>
-    <geom name="pince_stylo_g" type="cylinder" size="0.0285 0.0450" mass="0.0919" rgba="0.85 0.55 0.25 1"
-          condim="4" friction="1.0 0.02 0.001"/>
   </body>
   <body name="rouleau" pos="0.3508 0.0167 0.7335" quat="1.000000 0.000000 0.000000 0.000000">
     <freejoint name="rouleau_free"/>
@@ -484,6 +464,63 @@
     <geom name="ciseaux_vis" type="cylinder" fromto="0.0000 0.0000 -0.0020 0.0000 0.0000 0.0020" size="0.0040" contype="0" conaffinity="0" density="0" rgba="0.5 0.5 0.55 1"/>
     <site name="ciseaux_prise" pos="-0.0080 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
   </body>
+  <body name="doliprane" pos="0.3508 -0.1083 0.7305" quat="0.707107 0.000000 0.000000 0.707107">
+    <freejoint name="doliprane_free"/>
+    <geom name="doliprane_boite" type="box" pos="0.0000 0.0000 0.0000" size="0.0380 0.0210 0.0095" density="329.8" rgba="1.0 0.82 0.05 1" condim="4" friction="1.0 0.02 0.001"/>
+    <site name="doliprane_prise" pos="0.0000 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
+  </body>
+  <body name="serum_phy" pos="0.2008 0.1262 0.7330" quat="1.000000 0.000000 0.000000 0.000000">
+    <freejoint name="serum_phy_free"/>
+    <geom name="serum_phy_u0_corps" type="box" pos="-0.0115 -0.0218 0.0060" size="0.0285 0.0073 0.0060" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u0_epaule0" type="box" pos="0.0178 -0.0218 0.0060" size="0.0008 0.0060 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u0_epaule1" type="box" pos="0.0195 -0.0218 0.0060" size="0.0008 0.0037 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u0_epaule2" type="box" pos="0.0212 -0.0218 0.0060" size="0.0008 0.0015 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u0_col" type="box" pos="0.0255 -0.0218 0.0060" size="0.0035 0.0010 0.0010" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u0_bouchon" type="box" pos="0.0345 -0.0218 0.0060" size="0.0055 0.0055 0.0035" density="565.3" rgba="0.80 0.90 1.0 0.95" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u1_corps" type="box" pos="-0.0115 -0.0073 0.0060" size="0.0285 0.0073 0.0060" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u1_epaule0" type="box" pos="0.0178 -0.0073 0.0060" size="0.0008 0.0060 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u1_epaule1" type="box" pos="0.0195 -0.0073 0.0060" size="0.0008 0.0037 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u1_epaule2" type="box" pos="0.0212 -0.0073 0.0060" size="0.0008 0.0015 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u1_col" type="box" pos="0.0255 -0.0073 0.0060" size="0.0035 0.0010 0.0010" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u1_bouchon" type="box" pos="0.0345 -0.0073 0.0060" size="0.0055 0.0055 0.0035" density="565.3" rgba="0.80 0.90 1.0 0.95" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u2_corps" type="box" pos="-0.0115 0.0073 0.0060" size="0.0285 0.0073 0.0060" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u2_epaule0" type="box" pos="0.0178 0.0073 0.0060" size="0.0008 0.0060 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u2_epaule1" type="box" pos="0.0195 0.0073 0.0060" size="0.0008 0.0037 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u2_epaule2" type="box" pos="0.0212 0.0073 0.0060" size="0.0008 0.0015 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u2_col" type="box" pos="0.0255 0.0073 0.0060" size="0.0035 0.0010 0.0010" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u2_bouchon" type="box" pos="0.0345 0.0073 0.0060" size="0.0055 0.0055 0.0035" density="565.3" rgba="0.80 0.90 1.0 0.95" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u3_corps" type="box" pos="-0.0115 0.0218 0.0060" size="0.0285 0.0073 0.0060" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u3_epaule0" type="box" pos="0.0178 0.0218 0.0060" size="0.0008 0.0060 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u3_epaule1" type="box" pos="0.0195 0.0218 0.0060" size="0.0008 0.0037 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u3_epaule2" type="box" pos="0.0212 0.0218 0.0060" size="0.0008 0.0015 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u3_col" type="box" pos="0.0255 0.0218 0.0060" size="0.0035 0.0010 0.0010" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u3_bouchon" type="box" pos="0.0345 0.0218 0.0060" size="0.0055 0.0055 0.0035" density="565.3" rgba="0.80 0.90 1.0 0.95" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u4_corps" type="box" pos="-0.0115 -0.0218 -0.0060" size="0.0285 0.0073 0.0060" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u4_epaule0" type="box" pos="0.0178 -0.0218 -0.0060" size="0.0008 0.0060 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u4_epaule1" type="box" pos="0.0195 -0.0218 -0.0060" size="0.0008 0.0037 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u4_epaule2" type="box" pos="0.0212 -0.0218 -0.0060" size="0.0008 0.0015 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u4_col" type="box" pos="0.0255 -0.0218 -0.0060" size="0.0035 0.0010 0.0010" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u4_bouchon" type="box" pos="0.0345 -0.0218 -0.0060" size="0.0055 0.0055 0.0035" density="565.3" rgba="0.80 0.90 1.0 0.95" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u5_corps" type="box" pos="-0.0115 -0.0073 -0.0060" size="0.0285 0.0073 0.0060" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u5_epaule0" type="box" pos="0.0178 -0.0073 -0.0060" size="0.0008 0.0060 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u5_epaule1" type="box" pos="0.0195 -0.0073 -0.0060" size="0.0008 0.0037 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u5_epaule2" type="box" pos="0.0212 -0.0073 -0.0060" size="0.0008 0.0015 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u5_col" type="box" pos="0.0255 -0.0073 -0.0060" size="0.0035 0.0010 0.0010" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u5_bouchon" type="box" pos="0.0345 -0.0073 -0.0060" size="0.0055 0.0055 0.0035" density="565.3" rgba="0.80 0.90 1.0 0.95" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u6_corps" type="box" pos="-0.0115 0.0073 -0.0060" size="0.0285 0.0073 0.0060" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u6_epaule0" type="box" pos="0.0178 0.0073 -0.0060" size="0.0008 0.0060 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u6_epaule1" type="box" pos="0.0195 0.0073 -0.0060" size="0.0008 0.0037 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u6_epaule2" type="box" pos="0.0212 0.0073 -0.0060" size="0.0008 0.0015 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u6_col" type="box" pos="0.0255 0.0073 -0.0060" size="0.0035 0.0010 0.0010" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u6_bouchon" type="box" pos="0.0345 0.0073 -0.0060" size="0.0055 0.0055 0.0035" density="565.3" rgba="0.80 0.90 1.0 0.95" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u7_corps" type="box" pos="-0.0115 0.0218 -0.0060" size="0.0285 0.0073 0.0060" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u7_epaule0" type="box" pos="0.0178 0.0218 -0.0060" size="0.0008 0.0060 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u7_epaule1" type="box" pos="0.0195 0.0218 -0.0060" size="0.0008 0.0037 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u7_epaule2" type="box" pos="0.0212 0.0218 -0.0060" size="0.0008 0.0015 0.0035" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u7_col" type="box" pos="0.0255 0.0218 -0.0060" size="0.0035 0.0010 0.0010" density="565.3" rgba="0.86 0.93 0.99 0.75" condim="4" friction="1.0 0.02 0.001"/>
+    <geom name="serum_phy_u7_bouchon" type="box" pos="0.0345 0.0218 -0.0060" size="0.0055 0.0055 0.0035" density="565.3" rgba="0.80 0.90 1.0 0.95" condim="4" friction="1.0 0.02 0.001"/>
+    <site name="serum_phy_prise" pos="-0.0115 0.0000 0.0000" size="0.006" rgba="1 0 1 1" group="0"/>
+  </body>
   </worldbody>
   <contact>
     <exclude body1="sangle_gauche" body2="left_shoulder_pitch_link"/>
@@ -522,7 +559,7 @@
     <position name="right_gripper" joint="right_dex1_finger_joint_1" kp="5000.0" kv="60.0" ctrlrange="-0.03 0.041" forcerange="-120 120" />
   </actuator>
   <keyframe>
-    <key name="repos" qpos="0.2 0.2 0 1.28 0 0 0 0.041 0.041 0.2 -0.2 -0 1.28 -0 0 -0 0.041 0.041 0.2118 -0.1658 0.732 1 0 0 0 0.1543 -0.0863 0.736 1 0 0 0 0.1543 0.0057 0.7595 1 0 0 0 0.2008 0.1262 0.766 1 0 0 0 0.2543 -0.0743 0.738 1 0 0 0 0.2543 0.0177 0.766 1 0 0 0 0.3508 -0.1083 0.766 1 0 0 0 0.3508 0.0167 0.7335 1 0 0 0 0.3303 0.1368 0.726 0 0.4829 0.875675 0"
+    <key name="repos" qpos="0.2 0.2 0 1.28 0 0 0 0.041 0.041 0.2 -0.2 -0 1.28 -0 0 -0 0.041 0.041 0.2118 -0.1658 0.732 1 0 0 0 0.2543 0.0177 0.736 0.707107 0 0 0.707107 0.2543 -0.0743 0.738 1 0 0 0 0.3508 0.0167 0.7335 1 0 0 0 0.3303 0.1368 0.726 0 0.4829 0.875675 0 0.3508 -0.1083 0.7305 0.707107 0 0 0.707107 0.2008 0.1262 0.733 1 0 0 0"
          ctrl="0.2 0.2 0 1.28 0 0 0 0.041 0.2 -0.2 -0 1.28 -0 0 -0 0.041"/>
   </keyframe>
 </mujoco>

@@ -12,9 +12,12 @@ Workspace de la partie manipulation du robot médical T.A.R.S.-Med
 | `objets/` | Objets médicaux du plateau en primitives MuJoCo (`objets_medicaux.py`, écrit dans `scene/`) et vérification sans robot (`voir_objets.py`). |
 | `debug/` | Images de contrôle. |
 
-Objets modélisés : seringue (case 1), compresse (case 2), boîte 3M Micropore
+Objets modélisés : seringue (case 1), compresse (case 6, au centre), boîte 3M Micropore
 (case 5, à la place du pansement thoracique), rouleau de sparadrap (case 8),
-ciseaux (case 9). Les autres cases gardent les cylindres de test.
+ciseaux (case 9), boîte de Doliprane (case 7), pack de 8 unidoses de sérum
+physiologique en 4 x 2, couché à plat (case 4). Les cases 2 et 3 sont vides pour l'instant (les cylindres
+orange de test de PC-simu sont retirés ; `GARDER_CYLINDRES_TEST = True` dans
+`objets_medicaux.py` pour les remettre).
 
 Sangles : le plateau est porté par deux sangles (haut de l'épaule -> coin avant
 extérieur du plateau). De chaque côté, une plaque triangulaire fixe (épaule, coin

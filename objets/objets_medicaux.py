@@ -75,10 +75,15 @@ SERINGUE = dict(
 # Compresse de gaze, case 2 ("gaz"). Objet MOU : cotes mesurées déjà pincée à la
 # main, Ø30 x 70 mm. Modélisée rigide -> NE PAS serrer au-delà de 30 mm
 # (serrage_max = 0) et force faible.
-# Posée couchée sur sa face cylindrique, axe selon y (largeur de la case, 81 mm) :
-# selon x la case ne fait que 70 mm, la longueur n'y tiendrait pas.
+# Posée couchée sur sa face cylindrique.
+# DÉPLACÉE (demande utilisateur 2026-12-03) dans la case 6 = case centrale, juste derrière
+# le rouleau et à côté de la boîte Micropore ; la case 2 est vide. Le corps garde le nom
+# "gaz". Case 6 = 59 (y) x 100 (x) mm : la longueur (70) ne tient que selon x ->
+# orientation trouvée par placer_dans_case() (axe selon la profondeur, x).
 # ---------------------------------------------------------------------------
 COMPRESSE = dict(
+    case=6,                      # case du plateau (sinon : la case qui porte le nom du corps)
+    placement="auto",
     masse=0.010,                 # kg, rouleau de gaze
     z_axe=0.015,
     # gaze molle : s'écrase au contact et ne roule pas -> frottement de roulement fort
@@ -241,8 +246,101 @@ BOITE_MICROPORE = dict(
                note="serrer les faces de 58 mm, au-dessus des cloisons"),
 )
 
+# ---------------------------------------------------------------------------
+# Boîte de Doliprane (demande utilisateur 2026-12-03) : pavé jaune 76 x 42 x 19 mm,
+# posé à plat, dans la case 7 (devant la seringue, côté droit du robot ; case prévue
+# pour la pince stylo, vide). Nouveau corps "doliprane" (absent de cases.json).
+# Case 7 = 173 (y) x 73 (x) mm : placer_dans_case() met les 76 mm selon y.
+# Les cloisons font 20 mm de haut : la boîte (19 mm) NE DÉPASSE PAS -> prise par le
+# dessus en descendant les mors dans la case, de part et d'autre des 42 mm
+# (jeu ~15 mm de chaque côté selon x).
+# ---------------------------------------------------------------------------
+DL, DW, DH = 0.076, 0.042, 0.019                  # longueur, largeur, hauteur
+BOITE_DOLIPRANE = dict(
+    case=7,
+    placement="auto",
+    masse=0.020,                 # kg, boîte carton + 8 comprimés
+    z_axe=DH / 2,
+    pieces=[dict(nom="boite", rgba="1.0 0.82 0.05 1", type="box", pos=(0, 0, 0),
+                 size=(DL / 2, DW / 2, DH / 2))],
+    prise=dict(pos=(0, 0, 0), largeur=DW, axe_fermeture="y",
+               note="serrer les faces de 42 mm ; la boîte ne dépasse pas des cloisons"),
+)
+
+# ---------------------------------------------------------------------------
+# Pack de 8 unidoses de sérum physiologique (demande utilisateur 2026-12-03), d'après
+# le schéma coté. Une unidose, hauteur totale 80 mm dans les 2 vues :
+#   corps   14,5 (face) x 12 (côté) x 57 de haut
+#   épaule  triangle de la vue de face, 5 mm de haut, 14,5 -> 3 mm : 3 marches
+#           (MuJoCo n'a pas de trapèze), 7 mm d'épaisseur (bloc de la vue de côté)
+#   col     2 x 2 x 7 mm
+#   bouchon 11 (face) x 7 (côté) x 11 de haut (languette à tourner)
+# 8 unidoses collées en 4 x 2 = UN seul corps rigide (stocké, rien ne bouge) :
+# 2 bandes de 4 dos à dos -> 58 mm (4 x 14,5, selon y objet) x 24 mm (2 x 12, selon x).
+# Posé DEBOUT (comme la vue de dessous du schéma), dans la case 4 = grande case
+# derrière les ciseaux (« en dessous » dans la vue avant en haut), prévue pour le
+# pansement compressif et vide. Nouveau corps "serum_phy" (absent de cases.json).
+# Origine = centre du dessous du pack. Prise : serrer les 24 mm, à 40 mm du fond
+# (20 mm au-dessus des cloisons), mors fermant selon x objet.
+# ---------------------------------------------------------------------------
+SF, SC, SH = 0.0145, 0.012, 0.057                 # corps : face, côté, hauteur
+SERUM_CLAIR, SERUM_BOUCHON = "0.86 0.93 0.99 0.75", "0.80 0.90 1.0 0.95"
+
+
+def unidose(k, cx, cy):
+    p = []
+    p.append(dict(nom="u%d_corps" % k, rgba=SERUM_CLAIR, type="box",
+                  pos=(cx, cy, SH / 2), size=(SC / 2, SF / 2, SH / 2)))
+    for j, larg in enumerate((0.012, 0.0075, 0.003)):        # épaule en 3 marches
+        h = 0.005 / 3
+        p.append(dict(nom="u%d_epaule%d" % (k, j), rgba=SERUM_CLAIR, type="box",
+                      pos=(cx, cy, SH + h * (j + 0.5)), size=(0.0035, larg / 2, h / 2)))
+    p.append(dict(nom="u%d_col" % k, rgba=SERUM_CLAIR, type="box",
+                  pos=(cx, cy, 0.062 + 0.0035), size=(0.001, 0.001, 0.0035)))
+    p.append(dict(nom="u%d_bouchon" % k, rgba=SERUM_BOUCHON, type="box",
+                  pos=(cx, cy, 0.069 + 0.0055), size=(0.0035, 0.0055, 0.0055)))
+    return p
+
+
+def coucher(pieces, h_tot):
+    """Pack debout -> couché sur sa plus grande face (58 x 80) : rotation de 90° autour
+    de y, (x, y, z) -> (z - h_tot/2, y, -x). Les 24 mm d'épaisseur deviennent la hauteur ;
+    origine au centre du pack."""
+    out = []
+    for p in pieces:
+        (x, y, z), (sx, sy, sz) = p["pos"], p["size"]
+        out.append(dict(p, pos=(z - h_tot / 2, y, -x), size=(sz, sy, sx)))
+    return out
+
+
+# "a_plat" (demande utilisateur 2026-12-03) : plus grande face (58 x 80 mm) au sol,
+# 24 mm de haut ; "debout" : comme la vue de dessous du schéma, 80 mm de haut.
+SERUM_POSE = "a_plat"
+_pieces_serum = sum([unidose(4 * i + j, (i - 0.5) * SC, (j - 1.5) * SF)
+                     for i in range(2) for j in range(4)], [])
+PACK_SERUM = dict(
+    case=4,
+    placement="auto",
+    masse=0.050,                 # kg, 8 x (5 ml + ~1,3 g de plastique)
+    pieces=coucher(_pieces_serum, 0.080) if SERUM_POSE == "a_plat" else _pieces_serum,
+    **(dict(z_axe=SC,            # origine au centre, 12 mm au-dessus du fond
+            # couché : 24 mm de haut, dépasse des cloisons (20 mm) de 4 mm seulement ->
+            # mors à descendre dans la case, serrer les 58 mm au milieu des corps
+            prise=dict(pos=(SH / 2 - 0.040, 0, 0), largeur=4 * SF, axe_fermeture="y_objet",
+                       note="serrer les 58 mm (4 unidoses) au milieu des corps"))
+       if SERUM_POSE == "a_plat" else
+       dict(z_axe=0.0,           # origine sur le dessous
+            prise=dict(pos=(0, 0, 0.040), largeur=2 * SC, axe_fermeture="x_objet",
+                       note="serrer les 24 mm (2 rangees), 20 mm au-dessus des cloisons"))),
+)
+
 OBJETS_MED = {"seringue": SERINGUE, "gaz": COMPRESSE, "pansement_thoracique": BOITE_MICROPORE,
-              "rouleau": ROULEAU, "ciseaux": CISEAUX}
+              "rouleau": ROULEAU, "ciseaux": CISEAUX, "doliprane": BOITE_DOLIPRANE,
+              "serum_phy": PACK_SERUM}
+
+# Cylindres orange de test de PC-simu (cases sans objet modélisé) :
+# False = on ne les met PAS dans la scène, seules les cases modélisées ont un objet.
+GARDER_CYLINDRES_TEST = False
 
 
 # ---------------------------------------------------------------------------
@@ -276,8 +374,14 @@ def empreinte(obj):
     for p in obj["pieces"]:
         if p.get("visuel"):
             continue
-        if p["type"] in ("cylinder", "capsule"):
-            a, b = np.array(p["fromto"][0:2]), np.array(p["fromto"][3:5])
+        a, b = (np.array(p["fromto"][0:2]), np.array(p["fromto"][3:5])) if "fromto" in p else (None, None)
+        if p["type"] == "cylinder" and np.linalg.norm(b - a) > 1e-9:
+            # cylindre COUCHÉ : rectangle (longueur x diamètre), sans arrondi aux bouts
+            u = (b - a) / np.linalg.norm(b - a)
+            n = np.array([-u[1], u[0]]) * p["r"]
+            pts += [a + n, a - n, b + n, b - n]
+        elif p["type"] in ("cylinder", "capsule"):
+            # capsule (bouts arrondis) ou cylindre debout (disque)
             for s in np.linspace(0, 1, 15):
                 c = a + s * (b - a)
                 for t in np.linspace(0, 2 * math.pi, 16, endpoint=False):
@@ -354,17 +458,31 @@ def lire_objets_test():
 
 def build():
     import json
-    cases = {c["nom"]: c for c in json.load(open(ICI / "cases.json"))["cases"].values()}
-    tests = lire_objets_test()
+    num = json.load(open(ICI / "cases.json"))["cases"]
+    cases = {c["nom"]: c for c in num.values()}
+    tous = lire_objets_test()                      # 1 cylindre de test par case, nommé comme la case
+    n_tests = len(tous)
+    # case réellement occupée par chaque objet modélisé (champ "case", sinon la sienne)
+    case_de = {n: num[str(o["case"])]["nom"] if "case" in o else n for n, o in OBJETS_MED.items()}
+    occupees = set(case_de.values())
+    # ordre des corps (= ordre de la keyframe) : celui de objets.xml, puis les
+    # objets nouveaux qui n'ont pas de cylindre de test à leur nom (ex. doliprane)
+    tests = {k: v for k, v in tous.items()
+             if k in OBJETS_MED or (GARDER_CYLINDRES_TEST and k not in occupees)}
+    tests.update({k: (None, None, None) for k in OBJETS_MED if k not in tous})
     blocs, poses, quats = [], [], []
-    for nom, (bloc, pos, hh) in tests.items():   # même ordre que la keyframe
+    for nom, (bloc, pos, hh) in tests.items():
         q = (1, 0, 0, 0)
         if nom in OBJETS_MED:
             obj = OBJETS_MED[nom]
+            cible = case_de[nom]
+            _, pos, hh = tous[cible]                # position du cylindre de test de la case
             fond = pos[2] - hh - 0.001             # cf. build_scene.build()
             p = np.array([pos[0], pos[1], fond + obj["z_axe"] + 0.001])
+            if cible != nom:
+                print("  %s : dans la case de %s" % (nom, cible))
             if obj.get("placement") == "auto":
-                ty, tx = cases[nom]["taille"]       # taille = [largeur u -> y, profondeur v -> x]
+                ty, tx = cases[cible]["taille"]     # taille = [largeur u -> y, profondeur v -> x]
                 q, dec, jeu, deg, ret = placer_dans_case(obj, tx, ty)
                 p[:2] += dec
                 print("  %s : angle %.2f deg%s, jeu mini %.1f mm de chaque côté" % (
@@ -384,7 +502,7 @@ def build():
     # robot : copie de g1_tars.xml avec la partie objets de la keyframe recalée
     g = (ICI / "g1_tars.xml").read_text()
     q = re.search(r'qpos="([^"]*)"', g).group(1).split()
-    n_robot = len(q) - 7 * len(poses)
+    n_robot = len(q) - 7 * n_tests                 # keyframe d'origine : robot + 9 objets de test
     q = q[:n_robot] + sum([["%.4f" % c for c in p] + ["%.6f" % c for c in qu]
                            for p, qu in zip(poses, quats)], [])
     g = re.sub(r'qpos="[^"]*"', 'qpos="%s"' % " ".join(q), g, count=1)
